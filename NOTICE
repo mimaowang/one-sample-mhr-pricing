@@ -1,0 +1,9 @@
+Optimal posted pricing from one sample under monotone hazard rates
+Copyright 2026 Han Wu
+
+TruthfulMHRTarget.lean adapts definitions and a proof from EconCSLib.
+EconCSLib
+Copyright 2026 EconCSLib contributors
+
+EconCSLib is licensed under the Apache License, Version 2.0.
+https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/OpenProblem/New/RevelationGapMHRPricing/Supporting.lean

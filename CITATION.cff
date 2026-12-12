@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this proof using the information below."
+type: software
+title: "Optimal posted pricing from one sample under monotone hazard rates"
+authors:
+  - family-names: "Wu"
+    given-names: "Han"
+    website: "https://github.com/mimaowang"
+repository-code: "https://github.com/mimaowang/one-sample-mhr-pricing"
+license: Apache-2.0
+date-released: 2026-12-12
+version: "1.0.0"
