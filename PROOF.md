@@ -53,8 +53,8 @@ We use the [single-crossing comparison of Allouah, Bahamou and Besbes](REFERENCE
 Both chords lie below the original curve by concavity. Since price 1 maximizes revenue, $xS(x)\le S(1)=e^{-k}$. Substituting the lower bounds on survival from the chords and dividing by $S(1)$ gives $xe^{-k(x-1)}\le 1$ for $0<x<1$ and $xe^{-b(x-1)}\le 1$ for $1<x\le c$. Take logarithms and divide by $x-1$. The divisor is negative on the left of 1 and positive on the right, so
 
 $$
-k\le\frac{\log x}{x-1}\quad(0<x<1),\qquad
-b\ge\frac{\log x}{x-1}\quad(1<x\le c).
+k\le\frac{\log x}{x-1}\quad\text{for }x\in(0,1),\qquad
+b\ge\frac{\log x}{x-1}\quad\text{for }x\in(1,c].
 $$
 
 Both quotients tend to 1 as $x$ approaches 1. Since $S(1)\le1$, we obtain $0\le k\le1\le b$. [MarketShape.lean](Pricing/MarketShape.lean) gives the two one-sided arguments.
