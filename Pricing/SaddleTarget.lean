@@ -49,8 +49,8 @@ private theorem measurable_payoff (F : ValueDistribution) :
   exact ((measurable_fst.mul measurable_snd).mul
     (ha.measurable.comp (measurable_fst.mul measurable_snd))).ennreal_ofReal
 
-/-- The same worst market bounds every random multiplier once it bounds
-every deterministic multiplier. Applies directly to the public revenue. -/
+/-- If every fixed nonnegative multiplier earns at most r on F, averaging
+over multipliers gives the same bound for any scale-invariant rule. -/
 theorem randomized_le_of_fixed (F : ValueDistribution) (r : ℝ≥0∞)
     (hr : ∀ u, 0 ≤ u → fixedRevenue F u ≤ r) (P : ExtendedSamplePricing) :
     P.revenue F ≤ r := by

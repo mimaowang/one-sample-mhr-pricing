@@ -12,9 +12,9 @@ theorem rate_monotone {k b : ℝ} (hk : 0 ≤ k) (hkb : k ≤ b) : Monotone (rat
   unfold rate
   split_ifs <;> first | assumption | rfl | linarith
 
-/-- A price multiplier above one is dominated, on the actual hard instance,
-by its reciprocal. The proof changes variables under Lebesgue measure and
-uses monotonicity of the two-rate hazard. -/
+/-- In a two-rate market, the reciprocal of a multiplier a ≥ 1 earns at
+least as much as a. Changing variables in the revenue integral reduces the
+comparison to monotonicity of the hazard rate. -/
 theorem reciprocal_dominates {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (ha : 1 ≤ a) : fixedRevenue (market k b hk hk' hb) a ≤
       fixedRevenue (market k b hk hk' hb) (1/a) := by

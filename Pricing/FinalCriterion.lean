@@ -10,8 +10,8 @@ open LeanCert.Core LeanCert.Engine
 open OneSamplePricing.StationaryCertificate
 noncomputable section
 
-/-- The scalar square inequality delivers the public truthful pricing
-predicate and its unrestricted posted-price extension at the isolated root. -/
+/-- At the isolated root, the inequality on the unit square implies the
+tight factor for both scale-invariant and unrestricted posted pricing. -/
 theorem answers_of_square {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : SystemZero system x)
     (h : MarketInequality (x 0) (evalFin ratioExpression x)) :
     IsAnswer (1/evalFin ratioExpression x) ∧ GeneralPostedAnswer (1/evalFin ratioExpression x) := by
@@ -23,9 +23,8 @@ theorem answers_of_square {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : Syste
 
 #print axioms answers_of_square
 
-/-- The u=0 edge already strictly exceeds the saddle value throughout its
-length. Only positive u needs to be provided to finish the original exact
-statement, whose three-coordinate representation is also verified here. -/
+/-- The bound for the capped market at u = 0 exceeds the target share.
+A bound on the rest of the square therefore completes the proof. -/
 theorem exact_of_positive_square {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : SystemZero system x)
     (h : ∀ k ∈ Set.Icc (0:ℝ) 1, ∀ u ∈ Set.Ioc (0:ℝ) 1,
       evalFin ratioExpression x ≤ twoRateRatio (x 0) k u + Real.exp (-k)*marketLoss (x 0) u) :

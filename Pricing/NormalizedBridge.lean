@@ -9,9 +9,8 @@ open EconCSLib.OpenProblem.New.EconCSBench.RevelationGapMHROneSample
 open scoped ENNReal
 noncomputable section
 
-/-- For a fixed multiplier, a lower bound proved after normalizing the
-monopoly price to one covers the entire public MHR family, including a
-degenerate market at zero and arbitrary finite-endpoint atoms. -/
+/-- A fixed multiplier's guarantee extends from markets with monopoly price 1
+to every MHR distribution. The zero-revenue case needs no normalization. -/
 theorem all_markets_of_normalized (a β : ℝ)
     (h : ∀ G : ValueDistribution, G.IsMHR → 0 < G.saleProbability 1 →
       (∀ p : ℝ, 0 ≤ p → p*G.saleProbability p ≤ G.saleProbability 1) →

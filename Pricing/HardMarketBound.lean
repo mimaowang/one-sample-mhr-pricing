@@ -92,8 +92,8 @@ theorem one_sided_saddle {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : System
     · exact (reciprocal_dominates hkp.le hk' hb hl.le).trans
         (hw _ (one_div_nonneg.mpr ha) ((div_le_one (zero_lt_one.trans hl)).mpr hl.le))
 
-/-- Unconditional benchmark upper bound for every randomized multiplier,
-attained on this public MHR market by the certified deterministic price. -/
+/-- On the two-rate market at the isolated root, the proposed multiplier
+earns the target share. No random multiplier earns more on this market. -/
 theorem actual_randomized_upper : ∃ x : Fin 4 → ℝ, FinBoxMem x box ∧ SystemZero system x ∧
     ∃ F : ValueDistribution, F ∈ mhrFamily ∧ 0 < F.monopolyRevenue ∧
       fixedRevenue F (x 0) = ENNReal.ofReal (F.monopolyRevenue * evalFin ratioExpression x) ∧

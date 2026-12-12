@@ -36,9 +36,9 @@ theorem cut_revenue (F : ValueDistribution) (M : ℝ) (hM : 0 ≤ M) {a : ℝ}
   change ENNReal.ofReal ((min s M*a)*(cut F M hM).saleProbability (min s M*a)) = _
   simp only [cut_sale, ite_eq_left hs]
 
-/-- Removing finite caps restores the public revenue, without any continuity
-assumption on the market law. For each individual sample the integrands
-eventually coincide, also when it is an atom. -/
+/-- As the cutoff tends to infinity, expected revenue converges to that of
+the original market. For each sample, the two integrands eventually agree.
+The argument also covers atoms. -/
 theorem cut_revenue_tendsto (F : ValueDistribution) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) :
     Tendsto (fun n : ℕ => fixedRevenue (cut F n (Nat.cast_nonneg n)) a)
       atTop (𝓝 (fixedRevenue F a)) := by
@@ -62,8 +62,8 @@ theorem cut_revenue_tendsto (F : ValueDistribution) {a : ℝ} (ha : 0 ≤ a) (ha
       (eventually_ge_atTop s))] with n hn
     rw [min_eq_left hn]
 
-/-- One uniform lower bound over the two actual reduced-market families
-implies the same bound for all MHR laws normalized at the price one. -/
+/-- For an MHR market with monopoly price 1, it suffices to bound revenue
+in the market capped at 1 and in two-rate markets with caps at least c. -/
 theorem normalized_lower_of_censors (F : ValueDistribution) (hm : F.IsMHR)
     {a c : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (hc : 1 < c) (hac : c*a=1)
     (hsone : 0 < F.saleProbability 1)

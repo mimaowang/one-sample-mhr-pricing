@@ -71,9 +71,10 @@ theorem capped_measurable (μ : Measure ℝ) [SFinite μ] {a : ℝ}
       (measurable_snd.comp measurable_fst)
   exact hm.stronglyMeasurable.integral_prod_right'.measurable
 
-/-- The entire independent-cap distribution is harmless whenever the
-pointwise gain exceeds lost tail revenue at each possible lower cap.
-Here both the base sample and the caps are genuine probability measures. -/
+/-- Suppose every cap at or above c gives a nonnegative expected gain on the
+sample side that covers the expected loss on the buyer side. Drawing the
+two caps independently from the same law on [c, ∞) then preserves or
+increases expected revenue. -/
 theorem no_loss_for_all_caps (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {a c : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hc : 0 ≤ c) (hsupp : ∀ᵐ z ∂ν, c ≤ z)
     {h : ℝ → ℝ} (hh : Measurable h) {B : ℝ} (hb : ∀ x, |h x| ≤ B)

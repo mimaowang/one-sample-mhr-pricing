@@ -94,8 +94,8 @@ theorem regular_partial (s : Nat → ℝ) (e : Term) (tail : Bool) (h : Regular 
   | pos => trivial
 
 set_option linter.unusedSimpArgs false in
-/-- Along any differentiable parameter path, the two expressions combine
-into its actual derivative. Applying this again gives the Hessian. -/
+/-- The chain rule combines the partial derivatives in k and u along a
+differentiable path. Applying it twice gives the second derivatives. -/
 theorem market_chain (e : Term) {a t dk du : ℝ} {k u : ℝ → ℝ}
     (hk : HasDerivAt k dk t) (hu : HasDerivAt u du t) (h : Regular (inputs a (k t) (u t)) e) :
     HasDerivAt (fun z => value (inputs a (k z) (u z)) e)

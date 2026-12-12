@@ -9,9 +9,8 @@ open OneSamplePricing.StationaryCertificate Normalization
 open scoped ENNReal
 noncomputable section
 
-/-- Every unrestricted Borel price kernel that works uniformly on MHR
-markets must incur a competitive factor at least the reciprocal of the
-same explicit saddle value. -/
+/-- If a measurable posted-price rule guarantees factor β on every MHR
+market, then β is at least the reciprocal of the share at the isolated root. -/
 theorem all_kernel_factor_lower {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : SystemZero system x)
     {β : ℝ} (h : AllPostedGuarantee β) : 1/evalFin ratioExpression x ≤ β := by
   obtain ⟨hβ,P,hP⟩ := h
@@ -45,8 +44,8 @@ theorem verified_upper_for_all_posted : ∃ x : Fin 4 → ℝ, FinBoxMem x box �
   obtain ⟨x,⟨hx,hs⟩,_⟩ := isolated_score_root
   exact ⟨x,hx,hs,fun _ h => all_kernel_factor_lower hx hs h⟩
 
-/-- Both public pricing conclusions follow once the *same fixed discount*
-attains the stated share for every original MHR market. -/
+/-- The upper bound on revenue share applies to both classes of posted prices.
+A single multiplier that guarantees this share therefore settles both questions. -/
 theorem answers_of_market_lower {x : Fin 4 → ℝ} (hx : FinBoxMem x box) (hs : SystemZero system x)
     (hlower : ∀ F ∈ mhrFamily, ENNReal.ofReal (F.monopolyRevenue*evalFin ratioExpression x) ≤
       fixedRevenue F (x 0)) :

@@ -9,9 +9,9 @@ open TwoRate Censor
 open scoped ENNReal
 noncomputable section
 
-/-- An unconditional lower guarantee on the original public pricing
-integral. It holds when the normalized demand has vanished at 1/a or
-its log-survival chord beyond the monopoly price has slope at least 24. -/
+/-- Normalize the monopoly price to 1 and take 0.763 ≤ a ≤ 0.764. The price aX
+earns at least 81/125 of monopoly revenue if survival vanishes at 1/a or if
+the chord of log survival on [1, 1/a] has slope at most −24. -/
 theorem genuine_thin_market_lower (F : ValueDistribution) (hm : F.IsMHR) {a : ℝ}
     (h₁ : 763/1000 ≤ a) (h₂ : a ≤ 764/1000) (hs : 0 < F.saleProbability 1)
     (hopt : ∀ p : ℝ, 0 ≤ p → p*F.saleProbability p ≤ F.saleProbability 1)

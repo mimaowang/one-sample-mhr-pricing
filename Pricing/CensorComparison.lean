@@ -7,8 +7,8 @@ open MeasureTheory Set
 open scoped ENNReal
 noncomputable section
 
-/-- Base buyer revenue at the sample price, with independent deterministic
-sample and buyer caps z and w. The buyer accepts at equality. -/
+/-- With sample cap z and buyer cap w, the seller offers a times the capped
+sample. A price equal to w still earns the revenue given by h at that price. -/
 def pay (a : ℝ) (h : ℝ → ℝ) (s z w : ℝ) : ℝ :=
   if a * min s z ≤ w then h (a * min s z) else 0
 
@@ -18,8 +18,8 @@ def gain (a : ℝ) (h : ℝ → ℝ) (s z : ℝ) : ℝ :=
 def lost (a : ℝ) (h : ℝ → ℝ) (s z : ℝ) : ℝ :=
   if z < a * s then h (a * s) else 0
 
-/-- Exact symmetrization before integrating the uncensored sample. In
-particular equality a*w=z is on the branch that keeps both sales. -/
+/-- Add the payoffs from the two assignments of z and w before averaging
+over samples. At a*w = z neither buyer cap eliminates a sale. -/
 theorem pair_identity {a s z w : ℝ} (h : ℝ → ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1)
     (hz : 0 ≤ z) (hzw : z ≤ w) :
     pay a h s z w + pay a h s w z - 2 * h (a*s) =

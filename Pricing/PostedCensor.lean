@@ -52,8 +52,8 @@ private theorem measurable_three {Ω : Type*} [MeasurableSpace Ω] (F : ValueDis
   have hp : Measurable (fun x => a*min (s x) (z x)) := measurable_const.mul (hs.min hz)
   exact Measurable.ite (measurableSet_le hp hw) ((positivePrice_measurable F).comp hp) measurable_const
 
-/-- Actual public posted-price revenue equals the integral over two iid
-caps of the deterministic-cap payoff used in the pairing argument. -/
+/-- Compute revenue in the capped market by averaging the payoff for fixed
+sample and buyer caps over two independent draws from the cap law. -/
 theorem minMarket_fixedRevenue (F : ValueDistribution) (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hn : ν (Ici 0)=1) (a : ℝ) :
     fixedRevenue (minMarket F ν hn) a =

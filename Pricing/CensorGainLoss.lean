@@ -58,8 +58,9 @@ theorem gain_from_loss {a b z : ℝ} (ha : 0 < a) (hb : 0 < b) (hz : 0 ≤ z) :
 theorem loss_nonnegative {a b z : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hz : 0 ≤ z) :
     0 ≤ lossTerm a b z := by unfold lossTerm; positivity
 
-/-- No independent censor can reduce revenue anywhere in the hard market's
-hazard range. This is an inequality between the two official pricing integrals. -/
+/-- In a two-rate market with 1/b ≤ 0.601 and 0.763 ≤ a ≤ 0.764, capping
+the two draws cannot lower expected revenue at multiplier a. The caps are
+independent draws from the same law and are at least 1/a almost surely. -/
 theorem safe_region_actual {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (ha₁ : 763/1000 ≤ a) (ha₂ : a ≤ 764/1000) (hb' : 1/b ≤ 601/1000)
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (hn : ν (Ici 0)=1) (hs : ν (Ici (1/a))=1) :

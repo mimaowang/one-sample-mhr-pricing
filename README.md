@@ -2,29 +2,29 @@
 
 **Han Wu** · [Lean proof](Pricing/PublicAnswer.lean) · [Mathematical argument](PROOF.md) · [Verification](#how-to-check-the-proof)
 
-A seller observes one independent draw from the unknown distribution of a buyer's value. When the distribution has a monotone hazard rate (MHR), the best possible guarantee is **about 64.7216% of monopoly revenue**, the expected revenue from the best fixed price if the seller knew the distribution. The seller attains this guarantee by multiplying the sample by a constant, approximately **0.76316**. Even a seller who can choose a different lottery over prices for every sample cannot guarantee more.
+A seller observes one independent sample from the unknown distribution of a buyer's value. If the distribution has a monotone hazard rate (MHR), the seller can guarantee **about 64.7216% of monopoly revenue** by posting a price of **about 0.76316 times the sample**. Monopoly revenue is the expected revenue from the best fixed price a seller could choose if the distribution were known. No posted-price rule based on one sample can guarantee a larger share across all MHR distributions, even if the seller can choose a different lottery over prices for each sample.
 
-[Allouah, Bahamou and Besbes](https://doi.org/10.1287/opre.2021.2200) bounded this share between 64.4% and 64.8%. Their [Table 5](https://pubsonline.informs.org/doi/suppl/10.1287/opre.2021.2200/suppl_file/opre.2021.2200.sm1.pdf#page=2) reports the multiplier 0.76 for the lower bound and gives parameters for a family of two-rate distributions used to prove the upper bound. We close that interval by proving that our discount works for every MHR distribution and attains its worst-case guarantee on a specific member of their family. Scaled copies of that distribution give the matching upper bound for all randomized posted prices.
+[Allouah, Bahamou and Besbes](https://doi.org/10.1287/opre.2021.2200) placed the optimal share between 64.4% and 64.8%. Their [Table 5](https://pubsonline.informs.org/doi/suppl/10.1287/opre.2021.2200/suppl_file/opre.2021.2200.sm1.pdf#page=2) reports a multiplier of 0.76 for the lower bound and a distribution with two hazard rates for the upper bound. We identify a member of that family for which the revenue-maximizing multiplier also solves the worst-case problem. It earns at least as large a share of monopoly revenue on every other MHR distribution as it does on this one. We then show that no posted-price rule can guarantee more, even if it only has to handle rescaled copies of this one distribution.
 
-This answers the [truthful pricing question in Jason Hartline's EconCSBench problem](https://github.com/aieconcs/econcs-bench/blob/main/revelation-gap-mhr-pricing/PROBLEM.md#research-goal). The benchmark expresses the answer as an approximation factor, the reciprocal of the revenue share. We obtain a factor of approximately **1.545078727886**. The broader problem asks how much more a seller can earn by letting the buyer take a strategic action. Its other two unknowns are the optimal factor for strategic mechanisms and the ratio of the two factors, called the revelation gap.
+This settles the [truthful pricing question in Jason Hartline's EconCSBench problem](https://github.com/aieconcs/econcs-bench/blob/main/revelation-gap-mhr-pricing/PROBLEM.md#research-goal). The benchmark asks for the reciprocal of the guaranteed share, an approximation factor of about **1.545078727886**. The broader question compares this factor with the best one achievable when the buyer can take a strategic action, such as submitting a bid. The strategic factor remains undetermined here, and so does the ratio of the two factors, known as the revelation gap.
 
 ## What the guarantee means
 
-Suppose the observed sample is 100. The seller offers the buyer a price of about 76.32. If the buyer values the item at 70, there is no sale. The guarantee concerns expected revenue over repeated independent draws of the sample and the buyer's value.
+If the sample is 100, the rule quotes a price of about 76.32. A buyer with a value of 70 walks away. The guarantee concerns expected revenue over independent draws of the sample and the buyer's value. It holds separately for each distribution in the class.
 
-Let $X$ and $V$ be independent draws from the same unknown distribution $F$ on the nonnegative real line. The seller observes $X$ and can randomize the price $P$ independently of $V$. The buyer purchases when $V\ge P$, including at equality. We assume that the survival function $S_F(p)=\Pr(V\ge p)$ is log-concave and that monopoly revenue is finite. This definition of MHR allows a point mass at the top of the support.
+Let $X$ and $V$ be independent draws from the same unknown distribution $F$ on the nonnegative real line. The seller observes $X$ and draws a price $P$ from a distribution $K(X,\cdot)$. The buyer purchases when $V\ge P$, including at equality. We assume that the survival function $S_F(p)=\Pr(V\ge p)$ is log-concave and that monopoly revenue is finite. This definition of MHR allows a point mass at the top of the support.
 
-A seller who knows $F$ can choose the best fixed price. Write $O(F)$ for this benchmark and $R(K,F)$ for the revenue from a rule $K$ that chooses the price using the sample alone.
+Write $O(F)$ for monopoly revenue and $R(K,F)$ for the expected revenue of the pricing rule. Since the buyer's value is independent of the sample and the seller's randomization, a price $p$ produces expected revenue $pS_F(p)$. Thus
 
 $$
 O(F)=\sup_{p\ge 0}pS_F(p),\qquad
-R(K,F)=\mathbb E[P S_F(P)],\qquad P\mid X\sim K(X,\cdot).
+R(K,F)=\mathbb E[P S_F(P)].
 $$
 
-The maximum below ranges over all measurable rules that assign a lottery over nonnegative prices to each sample. A single rule must work for every distribution. The infimum ranges over MHR distributions with positive, finite monopoly revenue.
+Let $\mathcal F_+$ denote the MHR distributions with $0<O(F)<\infty$. The seller chooses a single measurable rule $K$ that assigns a distribution over nonnegative prices to each sample. The largest worst-case share the seller can guarantee is
 
 $$
-\max_K\ \inf_{F:\,O(F)>0}\frac{R(K,F)}{O(F)}
+\max_K \inf_{F\in\mathcal F_+}\frac{R(K,F)}{O(F)}
 =r_\ast \approx 0.647216211026488.
 $$
 
@@ -38,13 +38,15 @@ The maximum is attained by $P=a_\ast X$, where $a_\ast\approx 0.763159414455333$
 
 ## Why the bounds meet
 
-The distribution that gives equality has monopoly price 1. Its hazard rate is about 0.796 below 1 and about 1.772 above 1. On this distribution the seller's expected revenue, as a function of the multiplier, reaches its maximum at $a_\ast$. Randomizing the multiplier averages those revenues and cannot increase the maximum.
+The distribution that gives equality has monopoly price 1. Its hazard rate is about 0.796 below 1 and about 1.772 above 1. Among prices of the form $aX$, the seller earns the most on this distribution at $a=a_\ast$. Randomizing the multiplier averages the revenues from fixed multipliers, so it cannot improve on this choice.
 
-Could a different MHR distribution give the seller a smaller share? We normalize the monopoly price to 1 and replace the log survival curve by chords on up to two intervals. This preserves monopoly revenue and can only decrease the expected revenue of the proposed rule. The new distribution can be generated by drawing from a two-rate market and capping the draw at an independent random threshold. If the original survival function vanishes at the reciprocal of the discount, it suffices to cap the draw at the monopoly price.
+It remains to show that $a_\ast X$ earns at least the same share on every MHR distribution. Take any distribution with positive monopoly revenue and use its monopoly price as the unit of value. Replacing two portions of the log survival curve by straight lines preserves monopoly revenue and can only lower the revenue of our rule. We can generate the resulting value by drawing from a distribution with two hazard rates and capping the draw at an independent random threshold. If the original survival probability is already zero at $1/a_\ast$, a single cap at the monopoly price suffices.
 
-Capping the buyer's value may destroy a sale. Capping the sample may help by bringing the quoted price down. We draw independent caps for the sample and the buyer and compare revenues before and after swapping them. Near the parameters that give equality, capping cannot reduce expected revenue. Convexity then gives the exact minimum. Elsewhere, interval bounds leave enough room to cover the possible loss.
+The sample and the buyer's value each have their own independent cap. A low cap on the buyer's value can rule out a sale. The same cap on the sample can bring an overpriced offer closer to the monopoly price. To compare these effects, we hold the two cap values fixed and exchange their roles. If the higher cap on the sample keeps the offer at or below the lower cap on the buyer, neither assignment costs a sale. Otherwise, the loss in one assignment can be compared directly with the gain in the other.
 
-A seller free to use any pricing rule could always post 1 and earn the full monopoly revenue on this particular distribution. This is why the upper bound uses all changes of scale. The same rule must work when every valuation is multiplied by the same positive number. Averaging over such changes of scale reduces the comparison to random multipliers, with an error that vanishes as the averaging interval grows. The [proof guide](PROOF.md) gives the calculations and links each step to its Lean proof.
+This comparison lets us bound the loss without specifying the distribution of caps. We split the possible cap values into intervals and minimize a quadratic in the probability of landing in each interval. After two steps the bound covers every distribution of caps at or above $1/a_\ast$. Near the two hazard rates that give equality, the comparison shows that capping cannot lower expected revenue at all. Here the revenue share is convex along each line from the candidate minimum, so the zero derivative at that point proves the exact bound. Elsewhere, interval arithmetic bounds the possible loss and shows that the remaining revenue still covers the guarantee.
+
+One distribution alone cannot rule out a better guarantee for a seller who may use the absolute size of the sample. The constant price 1, for instance, earns full monopoly revenue on the two-rate distribution above. But if we multiply every value by a positive number, the monopoly price changes by the same factor. A single rule must perform well at every scale. Averaging its revenue over an expanding interval of log scales reduces the comparison to random multipliers, with an error that tends to zero. The [proof guide](PROOF.md) gives the calculation and links each step to its Lean proof.
 
 ## How to check the proof
 
@@ -65,9 +67,9 @@ theorem unrestricted_factor_answer :
     IsTightFactor (FamilyUnrestrictedTruthfulGuarantee mhrFamily) optimalFactor
 ```
 
-The first statement uses the benchmark's scale-invariant rules. The second allows every measurable sample-dependent price distribution supported on nonnegative prices. In [`PricingTheorem.lean`](Pricing/PricingTheorem.lean), `posted_frontier` also proves that both classes attain the endpoint.
+The first statement concerns the benchmark's scale-invariant rules. For example, doubling the sample under such a rule has the same effect on the price distribution as doubling every price in the original lottery. The second allows any measurable choice of a price distribution on the nonnegative real line. In [PricingTheorem.lean](Pricing/PricingTheorem.lean), `posted_frontier` shows that both classes attain the optimal factor itself.
 
-The build prints the axioms of the final theorems. Each uses only `propext`, `Classical.choice` and `Quot.sound`. EconCSLib includes a placeholder for the [broader question](https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/OpenProblem/New/RevelationGapMHRPricing/Problem.lean#L320-L345), which may produce a warning during the build. The proofs here do not depend on that declaration. See [verification instructions](VERIFY.md) for a kernel replay in an empty environment and optional numerical checks.
+The build prints the axioms of the final theorems. Each uses only `propext`, `Classical.choice` and `Quot.sound`. EconCSLib includes a placeholder for the [broader question](https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/OpenProblem/New/RevelationGapMHRPricing/Problem.lean#L320-L345), which may produce a warning during the build. A proof that relied on that placeholder would list `sorryAx` among its axioms. The [verification guide](VERIFY.md) explains how to replay the proof in an empty environment and run the optional numerical checks.
 
 ## References and attribution
 

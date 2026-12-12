@@ -12,8 +12,9 @@ noncomputable section
 
 def marketLoss (a u : ℝ) := if u ≤ 601/1000 then 0 else outerLoss a (1/u)
 
-/-- The remaining continuous inequality. The two variables span the closed
-unit square. Its u=0 edge is the actual atom at the normalized monopoly price. -/
+/-- The share after accounting for possible losses from caps must be at
+least r on the closed unit square. The edge u = 0 represents markets with
+an atom at the monopoly price 1. -/
 def MarketInequality (a r : ℝ) : Prop := ∀ k ∈ Icc (0:ℝ) 1, ∀ u ∈ Icc (0:ℝ) 1,
   r ≤ twoRateRatio a k u + exp (-k)*marketLoss a u
 

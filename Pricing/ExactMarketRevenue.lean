@@ -7,8 +7,8 @@ open EconCSLib.OpenProblem.New.EconCSBench.RevelationGapMHROneSample
 open scoped ENNReal
 noncomputable section
 
-/-- Integrating the public pricing kernel against the public probability law
-gives exactly the three-variable expression used in the saddle computation. -/
+/-- For 0 < a ≤ 1, the price aX earns monopoly revenue exp (−k) times
+the two-rate share evaluated at (a, k, 1/b). -/
 theorem fixed_revenue_exact {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (ha : 0 < a) (ha' : a ≤ 1) :
     fixedRevenue (market k b hk hk' hb) a =

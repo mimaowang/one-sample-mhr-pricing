@@ -55,9 +55,8 @@ theorem penalty_scale {E : ℝ} (he : 0 < E) (j t ell : ℝ) :
   · simp [h]
   · field_simp [h,he.ne']
 
-/-- Apply the recursive penalty to the actual two-rate market and arbitrary
-independent censor law. The only recursive hypothesis concerns the next
-threshold; shape and integrability of the gain/loss are proved here. -/
+/-- Given a bound for cap laws supported on [w, ∞), apply the two-rate gain
+and loss formulas to extend it down to u, where 1/a ≤ u ≤ w and a*w ≤ u. -/
 theorem descend_market {k b a u w ell : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (ha : 0 < a) (ha' : a ≤ 1) (hu : 1/a ≤ u) (huw : u ≤ w) (hcut : a*w ≤ u)
     (hell : ell ≤ 0) (hden : 0 < lossTerm a b u+ell)

@@ -30,9 +30,10 @@ private theorem monotone_discounted {G : ValueDistribution} {k a c : ℝ}
   rw [hbody _ h₁.1 h₁.2, hbody _ h₂.1 h₂.2]
   exact body_price_monotone hk h₁ h₂ (mul_le_mul_of_nonneg_right hxy ha)
 
-/-- The fitted two chords and the residual censor give a lower bound for the
-actual posted revenue of every finite truncation of the original public law.
-The cap distribution is a genuine probability measure, including its atoms. -/
+/-- When survival at c is positive, replace log survival by two chords and
+represent the remaining tail by a cap. For each cutoff M ≥ c the resulting
+two-rate market with a random cap earns at most the revenue of the original
+market truncated at M, using the same multiplier in both markets. -/
 theorem positive_tail_reduction (F : ValueDistribution) (hm : F.IsMHR) {c M a : ℝ}
     (hc : 1 < c) (hcM : c ≤ M) (ha : 0 ≤ a) (hac : c*a=1)
     (hsc : 0 < F.saleProbability c)

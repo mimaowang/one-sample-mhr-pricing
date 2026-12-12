@@ -34,8 +34,8 @@ theorem full_market_inequality : MarketInequality optimalDiscount optimalShare :
   rw [ha,hv]
   exact square_of_tables left_table right_table below_table above_table penalty_table hx hs
 
-/-- This same posted price attains the optimum uniformly over the original
-MHR family, with the actual monopoly-revenue supremum in the benchmark. -/
+/-- On every MHR distribution the price optimalDiscount times the sample
+earns at least optimalShare times monopoly revenue. -/
 theorem optimalRule_guarantee :
     ∀ F ∈ mhrFamily, ENNReal.ofReal (F.monopolyRevenue*optimalShare) ≤ optimalRule.revenue F := by
   intro F hF
@@ -43,8 +43,8 @@ theorem optimalRule_guarantee :
   exact lower_of_market_inequality (by linarith [explicit_bounds.1])
     (by linarith [explicit_bounds.2.1]) share_pos full_market_inequality F hF
 
-/-- Exact frontier, including attainment. Both directions quantify over
-the entire posted-price classes defined using the upstream economic model. -/
+/-- For each class of posted prices, a factor is achievable exactly when
+it is at least optimalFactor. This includes the endpoint itself. -/
 theorem posted_frontier (β : ℝ) :
     (FamilyTruthfulGuarantee mhrFamily β ↔ optimalFactor ≤ β) ∧
     (AllPostedGuarantee β ↔ optimalFactor ≤ β) := by
@@ -65,8 +65,8 @@ theorem general_mhr_pricing : GeneralPostedAnswer optimalFactor := by
   · exact fun γ h => (posted_frontier γ).2.mpr h.le
   · exact fun γ _ h hγ => h.not_ge ((posted_frontier γ).2.mp hγ)
 
-/-- The original three-coordinate target. No assumptions on a candidate
-root, an interval calculation, or an economic reduction remain. -/
+/-- The unique stationary point in the specified box determines the tight
+approximation factor for both classes of posted prices. -/
 theorem exact_pricing : ExactPricingStatement := by
   refine ⟨unique_pricing_root,?_⟩
   intro y hy

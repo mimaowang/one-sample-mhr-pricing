@@ -21,8 +21,8 @@ private theorem normalized_piece (ν : Measure ℝ) [IsProbabilityMeasure ν] (s
     change ((ν s).toNNReal : ℝ≥0∞) • ((ν s)⁻¹ • ν.restrict s)=_
     rw [ENNReal.coe_toNNReal (measure_ne_top _ _),smul_smul,ENNReal.mul_inv_cancel hz (measure_ne_top _ _),one_smul]
 
-/-- Split an arbitrary cap law at w. Both conditional laws exist even when
-one layer is empty. The atom at w belongs to the low layer. -/
+/-- Split the cap law at w, assigning any atom at w to the lower interval.
+For an interval of zero mass we use a point mass with mixture weight zero. -/
 theorem split_cap_law (ν : Measure ℝ) [IsProbabilityMeasure ν] {u w : ℝ} (huw : u ≤ w)
     (hu : ∀ᵐ x ∂ν, u ≤ x) :
     ∃ (L H : Measure ℝ) (p q : ℝ≥0), IsProbabilityMeasure L ∧ IsProbabilityMeasure H ∧

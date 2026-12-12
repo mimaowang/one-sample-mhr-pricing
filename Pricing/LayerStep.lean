@@ -8,9 +8,9 @@ noncomputable section
 
 def layerPenalty (j t ell : ℝ) := ell-(max 0 (t-j+2*ell))^2/(4*(t+ell))
 
-/-- One full descent step for arbitrary independent cap distributions.
-The recursive assumption is needed only for laws supported on the upper
-layer. Equal cap-price pairs are explicitly included in the sale branch. -/
+/-- Extend the revenue bound for cap laws supported on [w, ∞) to laws on
+[u, ∞). The condition a*w ≤ u ensures that two caps in [u, w] cannot
+prevent a sale through the buyer's cap, even at equality. -/
 theorem descend_layer (C : ℝ × ℝ → ℝ) (J T : ℝ → ℝ) (hm : Measurable C)
     {B a u w base ell : ℝ} (hb : ∀ z, |C z| ≤ B)
     (ha : 0 ≤ a) (huw : u ≤ w) (hcut : a*w ≤ u) (hell : ell ≤ 0)

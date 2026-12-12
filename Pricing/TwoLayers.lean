@@ -69,9 +69,9 @@ theorem deep_cap_mean {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b
     rw [gain_formula hk hk' hb ha (hz₁ z hz) (az z hz),loss_formula hk hk' hb ha ha' (hz₁ z hz)]
     exact mul_le_mul_of_nonneg_left (hr z hz) (exp_pos _).le
 
-/-- Every censored two-rate market satisfies the explicit two-layer bound.
-After this step the remaining positivity and market comparisons have only
-ordinary real parameters and contain no quantifiers over probability laws. -/
+/-- For 0.763 ≤ a ≤ 0.764, two applications of the interval bound cover
+every cap law supported on [1/a, ∞). The resulting revenue bound depends
+only on the multiplier a and the two hazard rates k and b. -/
 theorem two_layer_revenue {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (h₁ : 763/1000 ≤ a) (h₂ : a ≤ 764/1000)
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (hn : ν (Ici 0)=1) (hs : ν (Ici (1/a))=1) :

@@ -22,8 +22,8 @@ private theorem measurablePostedRevenue (F : ValueDistribution) :
     exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (Set.Ici_subset_Ici.mpr hab))
   exact (measurable_id.mul h.measurable).ennreal_ofReal
 
-/-- Conditional expected revenue at any positive sample. The endpoint is included
-in the sale event through the public definition of saleProbability. -/
+/-- At a positive sample, compute expected revenue using the multiplier law at
+sample 1. The sale probability includes buyers whose value equals the price. -/
 theorem conditionalRevenue_of_pos (P : ExtendedSamplePricing) (F : ValueDistribution)
     {s : ℝ} (hs : 0 < s) :
     (∫⁻ p, ENNReal.ofReal (p * F.saleProbability p) ∂P.price s) =
@@ -92,8 +92,9 @@ theorem revenue_eq_multiplier (P : ExtendedSamplePricing) (F : ValueDistribution
     simpa using hzero
   · exact conditionalRevenue_of_pos P F h
 
-/-- Conversely, an arbitrary nonnegative multiplier law gives a public pricing
-mechanism. Negative samples, outside every admissible prior, are assigned price zero. -/
+/-- A distribution over nonnegative multipliers defines a scale-invariant
+pricing rule. It assigns price zero to negative samples, which have probability
+zero under every admissible prior. -/
 def pricingOfMultiplier (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : μ (Set.Iio 0) = 0) :
     ExtendedSamplePricing := by
   let k : Kernel ℝ ℝ := {
@@ -129,8 +130,9 @@ def pricingOfMultiplier (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : μ (
       rw [Measure.map_map hc' hs']
       simp only [Function.comp_def, mul_assoc] }
 
-/-- Testing a competitive factor over all public mechanisms is equivalent to finding
-one multiplier law that meets the revenue bound simultaneously for every prior. -/
+/-- A factor β ≥ 1 is achievable by scale-invariant sample pricing on D exactly
+when one distribution over nonnegative multipliers meets the revenue bound
+for every prior in D. -/
 theorem truthfulGuarantee_iff_multiplier (D : DistributionFamily) (β : ℝ) :
     FamilyTruthfulGuarantee D β ↔ 1 ≤ β ∧
       ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ μ (Set.Iio 0) = 0 ∧ ∀ F ∈ D,

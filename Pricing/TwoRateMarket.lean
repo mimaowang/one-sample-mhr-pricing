@@ -105,7 +105,7 @@ theorem monopoly_pointwise {k b p : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1)
       mul_le_mul_of_nonneg_right h₂ (Real.exp_pos _).le
     _ = _ := by rw [← Real.exp_add]; congr 1; ring
 
-/-- The exact hard instance belongs to the very same public market type. -/
+/-- The two-rate family as a value distribution in EconCSLib. -/
 def market (k b : ℝ) (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b) : ValueDistribution where
   measure := (cdf k b hk (hk.trans (hk'.trans hb))).measure
   probability := ⟨by rw [StieltjesFunction.measure_univ _ (cdf_bot hk (hk'.trans hb))

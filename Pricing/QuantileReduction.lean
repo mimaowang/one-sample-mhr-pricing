@@ -114,9 +114,9 @@ theorem value_law (F : ValueDistribution) : uniform.map (value F) = F.measure :=
   rw [heq, Real.volume_Ioc, sub_zero, ValueDistribution.saleProbability,
     ENNReal.ofReal_toReal (measure_ne_top _ _)]
 
-/-- Simultaneously lower the two survival chords, keeping the tail from c
-onwards. For discounts whose revenue curve is increasing on affected
-samples, this is a valid worst-market reduction for the public integral. -/
+/-- Suppose G has lower survival than F up to c and the same survival above c.
+If the revenue from a sample in [0, c] is nondecreasing in that sample under
+G, the rule with multiplier a earns at most as much under G as under F. -/
 theorem lower_body_revenue (F G : ValueDistribution) (a c : ℝ) (ha : 0 ≤ a)
     (hdom : ∀ x, G.saleProbability x ≤ F.saleProbability x)
     (htail : ∀ x, c < x → G.saleProbability x = F.saleProbability x)

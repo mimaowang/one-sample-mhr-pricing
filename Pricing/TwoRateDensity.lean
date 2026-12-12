@@ -74,8 +74,8 @@ theorem density_integrableOn {k b : ℝ} (hk : 0 ≤ k) (hkb : k ≤ b) (l r : �
   exact (mul_le_of_le_one_right (rate_nonneg hk (hk.trans hkb) x) (exp_le_one_iff.mpr
     (neg_nonpos.mpr (le_max_left 0 _)))).trans hr
 
-/-- The actual public two-rate market equals the ordinary Lebesgue law with
-the stated piecewise exponential density. No positive initial rate is needed. -/
+/-- The two-rate distribution has a piecewise exponential density with
+respect to Lebesgue measure, including when the initial rate is zero. -/
 theorem market_density {k b : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b) :
     (market k b hk hk' hb).measure = volume.withDensity (fun x => ENNReal.ofReal (density k b x)) := by
   let F := market k b hk hk' hb

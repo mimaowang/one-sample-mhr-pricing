@@ -34,9 +34,9 @@ private theorem integrated_pair (C : ℝ × ℝ → ℝ) (L H : Measure ℝ)
     integral_prod_swap]
   rfl
 
-/-- The precise two-layer bound for the mixed independent-cap law. L and H
-are its low and high conditional cap distributions; the first two hypotheses
-are the symmetrized capped-payment inequalities, including the equality case. -/
+/-- The lower and upper cap laws L and H have weights p and q. A mixed pair
+has probability 2pq. Averaging the sum over its two assignments contributes
+a factor of 1/2, leaving weight pq on the sum. -/
 theorem mix_lower (C : ℝ × ℝ → ℝ) (hm : Measurable C) {B : ℝ} (hb : ∀ z, |C z| ≤ B)
     (L H : Measure ℝ) [IsProbabilityMeasure L] [IsProbabilityMeasure H]
     (p q : ℝ≥0) (hpq : (p:ℝ)+q=1) (base ell j t : ℝ) (J T : ℝ → ℝ)

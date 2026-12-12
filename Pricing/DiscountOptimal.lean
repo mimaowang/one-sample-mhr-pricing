@@ -97,8 +97,8 @@ private theorem central_antitone {k b : ℝ} (hk : k ∈ box 1) (hb : b ∈ box 
     rw [(hD a ha).deriv]
     exact (neg_pos.mp h).le
 
-/-- The single stationary discount globally maximizes the actual elementary
-ratio on [1/5,1] at the certified hard-market parameters. -/
+/-- For hazard rates in the specified box, a stationary multiplier in
+[0.71, 0.82] maximizes the revenue share over [1/5, 1]. -/
 theorem optimal_on_interval {α k b : ℝ} (hk : k ∈ box 1) (hb : b ∈ box 2)
     (hα : α ∈ Icc ((71/100:ℚ):ℝ) ((82/100:ℚ):ℝ)) (hz : curve (system 0) k b α = 0)
     {a : ℝ} (ha : ((1/5:ℚ):ℝ) ≤ a) (ha' : a ≤ 1) :

@@ -8,8 +8,9 @@ open EconCSLib.OpenProblem.New.EconCSBench.RevelationGapMHROneSample
 open scoped ENNReal
 noncomputable section
 
-/-- At u=0 the upper endpoint carries an atom. The public revenue at that
-atom belongs to the closed tail, including when k=0 and its mass is one. -/
+/-- Capping the market at 1 puts mass exp (−k) at the endpoint. The revenue
+calculation includes sales at that price, even when k = 0 and the entire
+distribution is concentrated at 1. -/
 theorem capped_revenue_exact {k b a : ℝ} (hk : 0 ≤ k) (hk' : k ≤ 1) (hb : 1 ≤ b)
     (ha : 0 ≤ a) (ha' : a ≤ 1) :
     fixedRevenue (Chord.cut (market k b hk hk' hb) 1 zero_le_one) a =
